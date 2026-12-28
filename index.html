@@ -117,7 +117,7 @@ html:has(#d[open]),html:has(#d[open]) body{overflow:hidden}#d{overscroll-behavio
 <section id="kelompok"><h2>Bagi Kelompok</h2><label>Jumlah kelompok <select id="jk"></select></label> <button class="act" id="kb">Bagi sekarang</button><button class="act" id="ks" hidden>Salin hasil</button><div id="kel"></div></section>
 <section id="playlist"><h2>Playlist Kelas</h2><ul id="pl"></ul></section>
 <section id="hitung"><h2>Menuju Kelulusan</h2><p>Senin, 3 Mei 2027</p><div id="cd"></div><p id="cs"></p></section>
-<section id="nilai"><h2>Cek Nilai TKA dan Peringkat Semester 1<br>Kelas 12-I</h2><form class="box" id="fn" autocomplete="off"><p><label for="ns">NISN</label><br><input id="ns" inputmode="numeric" maxlength="10" required placeholder="10 angka NISN" style="margin:0 0 12px"></p><p><label for="tl">Tanggal lahir</label><br><input id="tl" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" title="8 angka: tanggal, bulan, tahun" placeholder="Contoh: 25012000" required></p><button class="act">Lihat nilai</button><p id="sn" aria-live="polite"></p></form><div id="hn"></div></section>
+<section id="nilai"><h2>Cek Nilai TKA dan Semester 1<br>Kelas 12-I</h2><form class="box" id="fn" autocomplete="off"><p><label for="ns">NISN</label><br><input id="ns" inputmode="numeric" maxlength="10" required placeholder="10 angka NISN" style="margin:0 0 12px"></p><p><label for="tl">Tanggal lahir</label><br><input id="tl" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" title="8 angka: tanggal, bulan, tahun" placeholder="Contoh: 25012000" required></p><button class="act">Lihat nilai</button><p id="sn" aria-live="polite"></p></form><div id="hn"></div></section>
 <footer>XII-Irreplaceable<br>SMAN 6 Madiun</footer>
 <dialog id="d" aria-label="Profil siswa"><img id="di" alt=""><h3 id="dn"></h3><p id="dr"></p><p id="ds"></p><p id="dx"></p><p id="dm" aria-live="polite"></p> <a id="da" target="_blank" rel="noopener" hidden>Lihat di Apple Music</a><br><button data-s="-1">Sebelumnya</button><button data-s="1">Berikutnya</button><button data-s="0">Tutup</button></dialog>
 <script>
@@ -142,7 +142,7 @@ Imelda Rahayu Pinesti|Bergema Sampai Selamanya — Nadhif
 Khanza Tsabita Farahdina|Aku Ada Untukmu — Perunggu
 Kinanthi Purbo Akta Waseso|A Year Ago — James Arthur
 Kirana Dewi Kartika Sari|Hari Bersamamu — Sheila on 7
-Mohammad Pandu Panthera T.|
+Mohammad Pandu Panthera T.|Track 8 — The Jeblogs
 Muhammad Raditya Andrezar|About You — The 1975
 Nabila Dinda Khairani|All Too Well (10 Minute Version) — Taylor Swift
 Nickayla Varraliska Octavia A.|The Cure — Olivia Rodrigo
@@ -214,7 +214,7 @@ const d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'A
 if(u!==urut)return;st.textContent='';
 window.saya={i:d.a-1,t:'NISN '+$('#ns').value.trim()+', tanggal lahir '+$('#tl').value.trim()};
 const mp=[d.k==='PAKDBP'?'Pendidikan Agama Kristen dan Budi Pekerti':'Pendidikan Agama Islam dan Budi Pekerti','Pendidikan Pancasila','Bahasa Indonesia','Matematika Umum','Bahasa Inggris','Seni dan Budaya','Pendidikan Jasmani, Olahraga, dan Kesehatan','Sejarah','Muatan Lokal Bahasa Daerah (Bahasa Jawa)','Biologi','Sejarah Tingkat Lanjut','Sosiologi','Geografi','Prakarya dan Kewirausahaan'];
-$('#hn').innerHTML=`<div class="box hasil"><div class="kop"><div><b>NILAI TKA</b><small>Kelas 12-I tahun 2026</small></div><span>Absen ${String(d.a).padStart(2,'0')}</span></div><div class="diri"><div class="data"><h3>${d.n}</h3><dl>${[['Nomor absen',d.a],['Kelas','XII-I'],['NISN',$('#ns').value.trim()],['Tanggal lahir',tglIndo($('#tl').value)],['NPSN','20534119']].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></div><img src="${F[d.a-1]}" alt="Foto ${d.n}"></div><p id="ln"></p><p id="lm" aria-live="polite"></p><h3>Nilai TKA 2026</h3>${tbl(['Mata pelajaran','Nilai','Kategori'],d.t.map(([m,n,c])=>[m,n,`<span class="kat ${c}">${c}</span>`]))}<p>Jumlah <b>${d.tj}</b>, rata-rata <b>${d.tr}</b></p><h3 class="sas">Sumatif Akhir Semester 1</h3>${tbl(['Mata pelajaran','Nilai'],mp.map((m,i)=>[m,d.g[i]]))}<p>Jumlah <b>${d.j}</b></p><h3>${d.r?'Peringkat '+d.r+' dari 36':'Peringkat: tanyakan ke wali kelas'}</h3><button class="act" type="button" id="tn">Tutup nilai</button></div>`;
+$('#hn').innerHTML=`<div class="box hasil"><div class="kop"><div><b>NILAI TKA</b><small>Kelas 12-I tahun 2026</small></div><span>Absen ${String(d.a).padStart(2,'0')}</span></div><div class="diri"><div class="data"><h3>${d.n}</h3><dl>${[['Nomor absen',d.a],['Kelas','XII-I'],['NISN',$('#ns').value.trim()],['Tanggal lahir',tglIndo($('#tl').value)],['NPSN','20534119']].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></div><img src="${F[d.a-1]}" alt="Foto ${d.n}"></div><p id="ln"></p><p id="lm" aria-live="polite"></p><h3>Nilai TKA 2026</h3>${tbl(['Mata pelajaran','Nilai','Kategori'],d.t.map(([m,n,c])=>[m,n,`<span class="kat ${c}">${c}</span>`]))}<p>Jumlah <b>${d.tj}</b>, rata-rata <b>${d.tr}</b></p><h3 class="sas">Sumatif Akhir Semester 1</h3>${tbl(['Mata pelajaran','Nilai'],mp.map((m,i)=>[m,d.g[i]]))}<p>Jumlah <b>${d.j}</b></p><button class="act" type="button" id="tn">Tutup nilai</button></div>`;
 const i=d.a-1,q=N[i][1];$('#ln').textContent=q?'♪ '+q:'Belum ada lagu di playlist.';
 if(q){putarLagu(i).then(()=>{if(u===urut)$('#lm').textContent=$('#dm').textContent})}
 $('#tn').onclick=()=>{$('#fn').reset();kosong()};
